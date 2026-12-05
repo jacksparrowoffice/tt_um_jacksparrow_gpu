@@ -1,20 +1,11 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+This project implements a 130 nm SIMT and Tensor GPU core (`GPU130nmTop`) wrapped inside Tiny Tapeout's 24-pin interface. The host microcontroller sends instructions and tensor operands over SPI (`ui_in[0]` = `spi_sclk`, `ui_in[1]` = `spi_mosi`, `ui_in[2]` = `spi_cs_n`) and reads results back via `uo_out[0]` (`spi_miso`).
 
 ## How to test
 
-Explain how to use your project
+Apply a 25 MHz clock to `clk`, assert `rst_n` low for 5 cycles, release `rst_n` high, and stream SPI command packets on `spi_sclk`, `spi_mosi`, and `spi_cs_n`.
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+Optional external SPI host (such as the Tiny Tapeout RP2040/RP2350 demo board microcontroller) to send GPU command packets over SPI.
