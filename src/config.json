@@ -1,7 +1,7 @@
 {
   "//": "Only export pin area in LEF (without any connected nets)",
-  "PL_TARGET_DENSITY_PCT": 60,
-  "CLOCK_PERIOD": 40.0,
+  "PL_TARGET_DENSITY_PCT": 45,
+  "CLOCK_PERIOD": 50.0,
   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
   "RUN_LINTER": 1,
@@ -23,5 +23,7 @@
   "PDN_MULTILAYER": 0,
   "MAGIC_DEF_LABELS": 0,
   "MAGIC_WRITE_LEF_PINONLY": 1,
-  "ERROR_ON_LINTER": false
+  "ERROR_ON_LINTER": false,
+  "GRT_ADJUSTMENT": 0.25,
+  "DRT_OPT_ITERS": 10
 }
