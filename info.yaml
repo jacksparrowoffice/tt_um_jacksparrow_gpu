@@ -6,11 +6,10 @@ project:
   description: "Open-source 130nm GPU with SIMT ALU, Tensor MAC, and SPI host interface"
   language: "Verilog"
   clock_hz: 25000000
-  tiles: "8x2"
+  tiles: "2x2"
   top_module: "tt_um_jacksparrow_gpu"
   source_files:
     - "project.v"
-    - "gpu_130nm_top.v"
 pinout:
   ui[0]: "spi_sclk"
   ui[1]: "spi_mosi"
