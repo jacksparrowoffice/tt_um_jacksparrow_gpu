@@ -1,5 +1,6 @@
 `default_nettype none
 
+/* verilator lint_off DECLFILENAME */
 module tt_um_jacksparrow_gpu (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
@@ -45,3 +46,4 @@ module tt_um_jacksparrow_gpu (
 
     wire _unused = &{uio_in[7:2], 1'b0};
 endmodule
+/* verilator lint_on DECLFILENAME */
