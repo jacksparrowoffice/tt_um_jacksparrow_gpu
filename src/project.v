@@ -33,7 +33,7 @@ module tt_um_jacksparrow_gpu (
     wire cs_active = ~cs_sync[1];
     wire cs_rise   = (cs_sync[2:1] == 2'b01);
 
-    // 24-bit SPI Command Packet: [23:20]=Opcode, [19:16]=DstReg, [15:8]=SrcA, [7:0]=SrcB
+    // 24-bit SPI packet: [23:20]=Opcode, [19:18]=Reserved, [17:16]=DstReg, [15:8]=SrcA, [7:0]=SrcB
     reg [23:0] rx_shift;
     reg [23:0] tx_shift;
     reg [4:0]  bit_cnt;
