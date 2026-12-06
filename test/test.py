@@ -12,7 +12,7 @@ async def apply_cycle(dut, ui_in, uio_in, ena=1):
     dut.uio_in.value = uio_in
     dut.ena.value = ena
     await RisingEdge(dut.clk)
-    await Timer(1, unit="ns")
+    await Timer(2, unit="ns")  # Allow gate-level cell delays to settle.
 
 
 @cocotb.test()
