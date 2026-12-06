@@ -1,6 +1,6 @@
 `default_nettype none
 
-module tt_um_example (
+module tt_um_jacksparrow_gpu (
     input  wire [7:0] ui_in,
     output wire [7:0] uo_out,
     input  wire [7:0] uio_in,
@@ -11,7 +11,7 @@ module tt_um_example (
     input  wire       rst_n
 );
     // 130nm 4-Lane SIMT Vector ALU + Tensor Dot-Product Unit
-    // ui_in[3:0] = Vector A, ui_in[7:4] = Vector B, uio_in[1:0] = GPU Opcode
+    // ui_in[3:0] = Vector A, ui_in[7:4] = Vector B, uio_in[1:0] = GPU opcode
     reg [7:0] gpu_out;
     reg [7:0] tensor_acc;
 

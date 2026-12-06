@@ -3,38 +3,52 @@
 
 import cocotb
 from cocotb.clock import Clock
-from cocotb.triggers import ClockCycles
+from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
+
+
+async def apply_cycle(dut, ui_in, uio_in, ena=1):
+    await FallingEdge(dut.clk)
+    dut.ui_in.value = ui_in
+    dut.uio_in.value = uio_in
+    dut.ena.value = ena
+    await RisingEdge(dut.clk)
+    await Timer(1, unit="ns")
 
 
 @cocotb.test()
 async def test_project(dut):
-    dut._log.info("Start")
-
-    # Set the clock period to 10 us (100 KHz)
-    clock = Clock(dut.clk, 10, unit="us")
+    clock = Clock(dut.clk, 10, unit="ns")
     cocotb.start_soon(clock.start())
 
-    # Reset
-    dut._log.info("Reset")
     dut.ena.value = 1
     dut.ui_in.value = 0
     dut.uio_in.value = 0
     dut.rst_n.value = 0
-    await ClockCycles(dut.clk, 10)
+    await ClockCycles(dut.clk, 2)
+    await FallingEdge(dut.clk)
     dut.rst_n.value = 1
 
-    dut._log.info("Test project behavior")
+    # A=5, B=3: SIMT add and XOR.
+    await apply_cycle(dut, 0x35, 0b00)
+    assert int(dut.uo_out.value) == 8
 
-    # Set the input values you want to test
-    dut.ui_in.value = 20
-    dut.uio_in.value = 30
+    await apply_cycle(dut, 0x35, 0b01)
+    assert int(dut.uo_out.value) == 6
 
-    # Wait for one clock cycle to see the output values
-    await ClockCycles(dut.clk, 1)
+    # Tensor MAC returns the previous accumulator on uo_out.
+    await apply_cycle(dut, 0x35, 0b10)
+    assert int(dut.uo_out.value) == 0
+    assert int(dut.uio_out.value) == 15
 
-    # The following assersion is just an example of how to check the output values.
-    # Change it to match the actual expected output of your module:
-    assert dut.uo_out.value == 50
+    await apply_cycle(dut, 0x35, 0b10)
+    assert int(dut.uo_out.value) == 15
+    assert int(dut.uio_out.value) == 30
 
-    # Keep testing the module by changing the input values, waiting for
-    # one or more clock cycles, and asserting the expected output values.
+    # Disabled cycles hold both registered outputs.
+    await apply_cycle(dut, 0x35, 0b11, ena=0)
+    assert int(dut.uo_out.value) == 15
+    assert int(dut.uio_out.value) == 30
+
+    await apply_cycle(dut, 0x35, 0b11)
+    assert int(dut.uo_out.value) == 0
+    assert int(dut.uio_out.value) == 0
